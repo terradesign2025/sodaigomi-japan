@@ -10,7 +10,7 @@
       "contact": "03-6833-2525（中央区粗大ごみ受付センター）",
       "hours": "電話 月〜土 8:00〜19:00（日曜・年末年始除く）",
       "internetHours": "インターネット・チャットボット24時間365日受付",
-      "websiteUrl": "https://www.city.chuo.lg.jp/kurasi/gomi/sodaigomi/",
+      "websiteUrl": "https://www.city.chuo.lg.jp/a0039/kurashi/gomi/bunbetsu/wakekata/sodaigominodasikata.html",
       "applicationMethod": "電話（03-6833-2525）/ インターネット（中央区粗大ごみ受付センターサイト）/ チャットボット",
       "paymentMethod": "有料粗大ごみ処理券（A券200円・B券300円の2種類）をコンビニ・区内取扱店で購入し、申込時に確認した手数料分を貼付。氏名または受付番号を記入",
       "collectionMethod": "収集日の朝8:00までに玄関先・敷地入口など収集しやすい場所へ。マンションは1階指定場所。立ち会い不要",
@@ -18,7 +18,7 @@
       "feeRevisionNote": "令和5年(2023年)10月1日改定。事業系一般廃棄物処理手数料の改定に伴い単価引き上げ（例：800円→900円、1,000円→1,100円）。処理券の額面（A券200円・B券300円）は変更なし",
       "nonCollectibleNote": "家電リサイクル4品目（エアコン・テレビ・冷蔵庫/冷凍庫・洗濯機/衣類乾燥機）、パソコン、バイク・タイヤ、ガスボンベ・消火器、ピアノ、自動車部品、塗料・農薬等は収集できません。バッテリー等の引火性付属品は本体から外してください",
       "officeContact": "環境土木部中央清掃事務所作業係 〒104-0031 京橋一丁目19番6号 03-3562-1521",
-      "webApplicationUrl": "https://sodai-chuo.jp"
+      "webApplicationUrl": "https://ecolife.e-tumo.jp/kankyo-chuo-tokyo-u/"
     },
     "items": [
       {

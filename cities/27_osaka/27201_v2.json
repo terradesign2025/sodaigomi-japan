@@ -1,4 +1,4 @@
-{"city":{"id":"27201","name":"岸和田市","prefecture":"大阪府","rank":"C","dataVersion":"2026-05","rules":{"websiteUrl":"https://www.city.kishiwada.osaka.jp/soshiki/170/dasikata.html","contact":"072-433-0053（粗大ごみ収集申込）","hours":"月〜金（市役所営業時間）","applicationMethod":"電話申込","paymentMethod":"粗大ごみ処理券（500円券1種類）を購入し貼付","nonCollectibleNote":"エアコン・テレビ・冷蔵庫・洗濯機・衣類乾燥機（家電リサイクル法対象品）、パソコン"}},"items":[
+{"city":{"id":"27201","name":"岸和田市","prefecture":"大阪府","rank":"C","dataVersion":"2026-05","rules":{"websiteUrl":"https://www.city.kishiwada.lg.jp/page/170-dasikata.html","contact":"072-433-0053（粗大ごみ収集申込）","hours":"月〜金（市役所営業時間）","applicationMethod":"電話申込","paymentMethod":"粗大ごみ処理券（500円券1種類）を購入し貼付","nonCollectibleNote":"エアコン・テレビ・冷蔵庫・洗濯機・衣類乾燥機（家電リサイクル法対象品）、パソコン"}},"items":[
 {"n":"たんす（1m未満）","k":["た"],"fee":500,"m":"収集のみ","tags":["タンス","収納","家具"],"en":"Chest (under 1m)"},
 {"n":"テーブル（1m未満）","k":["た"],"fee":500,"m":"収集のみ","tags":["テーブル","家具"],"en":"Table (under 1m)"},
 {"n":"椅子・座椅子","k":["い"],"fee":500,"m":"収集のみ","tags":["椅子","座椅子","家具"],"en":"Chair / Floor Chair"},

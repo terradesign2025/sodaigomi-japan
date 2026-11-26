@@ -18,7 +18,7 @@
       "feeRevisionNote": "令和5年(2023年)10月1日改定。事業系一般廃棄物処理手数料の改定に伴い単価引き上げ。最低額面は400円（中央区200円より高め）。家具類は高さ+幅の合計寸法（135/180/270/360cm）で5段階の料金区分",
       "nonCollectibleNote": "家電リサイクル4品目（エアコン・テレビ・冷蔵庫/冷凍庫・洗濯機/衣類乾燥機）、パソコン、バイク・タイヤ、バッテリー、消火器、ピアノ、ガスボンベ、ガソリン・灯油・潤滑油・塗料、現像液、工業薬品、金属粉末、マッチ・花火、耐熱金庫等は収集できません",
       "officeContact": "中野区清掃事務所 03-3387-5353",
-      "webApplicationUrl": "https://www.suginami-recycle.com/sodaigomi"
+      "webApplicationUrl": "https://www2.sodai-web.jp/nakano/index.html"
     },
     "items": [
       {
@@ -3750,7 +3750,7 @@
         "k": [
           "は"
         ],
-        "fee": 2600,
+        "fee": 2300,
         "m": "収集のみ",
         "tags": [
           "ベッド",

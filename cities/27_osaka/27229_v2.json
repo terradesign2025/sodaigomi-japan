@@ -1,4 +1,4 @@
-{"city":{"id":"27229","name":"四條畷市","prefecture":"大阪府","rank":"C","dataVersion":"2026-05","rules":{"websiteUrl":"https://www.city.shijonawate.lg.jp/soshiki/16/15071.html","contact":"0743-71-0330","hours":"月〜金 8時45分〜17時15分（祝日・年末年始を除く）","applicationMethod":"電話・インターネット申込","paymentMethod":"四條畷市証紙（粗大ごみ処理券）を購入し貼付","nonCollectibleNote":"エアコン・テレビ・冷蔵庫・洗濯機・衣類乾燥機（家電リサイクル法対象品）、パソコン"}},"items":[
+{"city":{"id":"27229","name":"四條畷市","prefecture":"大阪府","rank":"C","dataVersion":"2026-05","rules":{"websiteUrl":"https://www.city.shijonawate.lg.jp/page/16-2408.html","contact":"0743-71-0330","hours":"月〜金 8時45分〜17時15分（祝日・年末年始を除く）","applicationMethod":"電話・インターネット申込","paymentMethod":"四條畷市証紙（粗大ごみ処理券）を購入し貼付","nonCollectibleNote":"エアコン・テレビ・冷蔵庫・洗濯機・衣類乾燥機（家電リサイクル法対象品）、パソコン"}},"items":[
 {"n":"鏡台・ドレッサー","k":["か"],"fee":300,"m":"収集のみ","tags":["化粧台","鏡","家具"],"en":"Vanity Dresser"},
 {"n":"姿見","k":["す"],"fee":300,"m":"収集のみ","tags":["鏡","家具"],"en":"Full-length Mirror"},
 {"n":"自転車","k":["さ"],"fee":300,"m":"収集のみ","tags":["自転車","乗り物"],"en":"Bicycle"},

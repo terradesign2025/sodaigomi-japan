@@ -611,6 +611,7 @@ def ward_page(w, group, category='東京23区ガイド', grid_title='東京23区
         ('申込み方法', r.get('applicationMethod')),
         ('電話番号', r.get('contact')),
         ('電話受付時間', r.get('hours')),
+        ('年末年始の申込み', r.get('yearEndNote')),
         ('インターネット受付', r.get('internetHours')),
         ('支払い方法', r.get('paymentMethod')),
         ('出し方（収集）', r.get('collectionMethod')),

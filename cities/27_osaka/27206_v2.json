@@ -1,4 +1,4 @@
-{"city":{"id":"27206","name":"高槻市","prefecture":"大阪府","rank":"B","dataVersion":"2026-05","rules":{"websiteUrl":"https://www.city.takatsuki.osaka.jp/soshiki/42/sodaigomi.html","contact":"072-669-1153（清掃業務課）/ コールセンター：072-674-7111","hours":"月〜金 7時45分〜16時15分（土日祝・年末年始を除く）","applicationMethod":"電話申込","paymentMethod":"戸別収集。大型ごみは申込後に収集日指定","nonCollectibleNote":"エアコン・テレビ・冷蔵庫・洗濯機・衣類乾燥機（家電リサイクル法対象品）、パソコン、処理困難物"}},"items":[
+{"city":{"id":"27206","name":"高槻市","prefecture":"大阪府","rank":"B","dataVersion":"2026-05","rules":{"websiteUrl":"https://www.city.takatsuki.osaka.jp/soshiki/27/2136.html","contact":"072-669-1153（清掃業務課）/ コールセンター：072-674-7111","hours":"月〜金 7時45分〜16時15分（土日祝・年末年始を除く）","applicationMethod":"電話申込","paymentMethod":"戸別収集。大型ごみは申込後に収集日指定","nonCollectibleNote":"エアコン・テレビ・冷蔵庫・洗濯機・衣類乾燥機（家電リサイクル法対象品）、パソコン、処理困難物"}},"items":[
 {"n":"たんす（小型）","k":["た"],"fee":0,"m":"申込収集","tags":["タンス","収納","家具"],"en":"Chest (small)","note":"大型ごみ・臨時ごみ申込制"},
 {"n":"テーブル","k":["た"],"fee":0,"m":"申込収集","tags":["テーブル","家具"],"en":"Table","note":"大型ごみ申込制"},
 {"n":"椅子・ソファー","k":["い"],"fee":0,"m":"申込収集","tags":["椅子","ソファ","家具"],"en":"Chair / Sofa","note":"大型ごみ申込制"},

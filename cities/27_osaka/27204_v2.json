@@ -1,4 +1,4 @@
-{"city":{"id":"27204","name":"吹田市","prefecture":"大阪府","rank":"B","dataVersion":"2026-05","rules":{"websiteUrl":"https://www.city.suita.osaka.jp/home/soshiki/div-kankyogesuidokyoku/kankyohozen/gomi/gomi_data/sodaigomi.html","contact":"06-6832-0026（環境部事業課）","hours":"月〜金（市役所営業時間）","applicationMethod":"電話申込","paymentMethod":"無料収集（「不要」と書いた紙を品物に貼って大型複雑ごみ収集日に排出）","nonCollectibleNote":"エアコン・テレビ・冷蔵庫・洗濯機・衣類乾燥機（家電リサイクル法対象品）、パソコン"}},"items":[
+{"city":{"id":"27204","name":"吹田市","prefecture":"大阪府","rank":"B","dataVersion":"2026-05","rules":{"websiteUrl":"https://www.city.suita.osaka.jp/kurashi/1018418/1020112/1015188.html","contact":"06-6832-0026（環境部事業課）","hours":"月〜金（市役所営業時間）","applicationMethod":"電話申込","paymentMethod":"無料収集（「不要」と書いた紙を品物に貼って大型複雑ごみ収集日に排出）","nonCollectibleNote":"エアコン・テレビ・冷蔵庫・洗濯機・衣類乾燥機（家電リサイクル法対象品）、パソコン"}},"items":[
 {"n":"たんす","k":["た"],"fee":0,"m":"無料収集","tags":["タンス","収納","家具"],"en":"Chest / Wardrobe","note":"「不要」と書いた紙を貼って排出"},
 {"n":"テーブル","k":["た"],"fee":0,"m":"無料収集","tags":["テーブル","家具"],"en":"Table","note":"「不要」と書いた紙を貼って排出"},
 {"n":"椅子・ソファー","k":["い"],"fee":0,"m":"無料収集","tags":["椅子","ソファ","家具"],"en":"Chair / Sofa","note":"「不要」と書いた紙を貼って排出"},

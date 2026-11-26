@@ -10,16 +10,16 @@
       "contact": "03-6747-9353（板橋区粗大ごみ受付センター）",
       "hours": "月〜土 8:00〜19:00（祝日含む、年末年始除く）",
       "internetHours": "インターネット24時間365日受付",
-      "websiteUrl": "https://www.city.itabashi.tokyo.jp/kurashi/gomi_recycle/sodaigomi/",
+      "websiteUrl": "https://www.city.itabashi.tokyo.jp/tetsuduki/gomi/sodai/1001868.html",
       "applicationMethod": "電話（03-6747-9353）/ インターネット24時間受付 / AIチャットボット",
       "paymentMethod": "有料粗大ごみ処理券（A券200円・B券300円）をコンビニ・区内取扱店で購入し、申込時に確認した手数料分を貼付。受付番号または氏名を記入",
-      "collectionMethod": "収集日当日の朝8:30までに玄関先・敷地入口など指定場所へ。マンションは1階指定場所。立ち会い不要",
+      "collectionMethod": "収集日当日の朝8:00までに玄関先・敷地入口など指定場所へ。マンションは1階指定場所。立ち会い不要",
       "selfCarryIn": "西台粗大ごみセンター（板橋区西台2-39-11）への持込可。区民本人または同一世帯のみ・1申込最大10点まで・事前申込必須。料金は収集の半額（100円未満切捨）。受付：月〜金13:00〜16:00、土日祝9:00〜16:00",
       "feeRevisionNote": "令和5年(2023年)10月1日改定。事業系一般廃棄物処理手数料の改定に伴い単価引き上げ。処理券の額面（A券200円・B券300円）は変更なし",
       "nonCollectibleNote": "家電リサイクル4品目（エアコン・テレビ・冷蔵庫/冷凍庫・洗濯機/衣類乾燥機）、パソコン、バイク・タイヤ、ガスボンベ・消火器、ピアノ、自動車部品、塗料・農薬等は収集できません。バッテリー等の引火性付属品は本体から外してください",
       "carryInDiscountNote": "西台粗大ごみセンター持込で収集料金の50%（100円未満切捨）。例：1,300円→600円、900円→400円、400円→200円",
       "officeContact": "資源環境部西台粗大ごみセンター 〒175-0045 板橋区西台2-39-11",
-      "webApplicationUrl": "https://sodai-itabashi.jp"
+      "webApplicationUrl": "https://ecolife.e-tumo.jp/itabashi_sodai-u/"
     },
     "items": [
       {
