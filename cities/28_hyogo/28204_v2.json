@@ -7,13 +7,13 @@
     "dataVersion": "2026-05",
     "rules": {
       "definition": "家庭から出る大型ごみ（指定袋に入らないもの）",
-      "contact": "072-783-1234（伊丹市役所代表）",
+      "contact": "072-769-5380（伊丹市粗大ごみ受付センター）",
       "hours": "平日8:30〜17:15",
-      "websiteUrl": "https://www.city.itami.lg.jp/SOSIKI/KANKYO/GOMI/1516938988660.html",
-      "applicationMethod": "電話または申込システムで事前申込",
+      "websiteUrl": "https://www.city.itami.lg.jp/SOSIKI/SHIMIN/KANKYOC/GOMI_BUNBETU_DASIKATA/1470619330123.html",
+      "applicationMethod": "事前申込制。インターネット（24時間）または電話。聴覚・言語障害で困難な方はファクス（072-764-5321）。1世帯1日1回・1回5点まで",
       "paymentMethod": "粗大ごみ処理券（シール）制",
       "collectionMethod": "戸別収集（要事前申込）",
-      "selfCarryIn": "クリーンセンターへの持込可（要確認）",
+      "selfCarryIn": "豊中市伊丹市クリーンランドへ持込可（有料。前日までに要予約。予約専用電話 072-782-3641）",
       "nonCollectibleNote": "家電リサイクル法対象品、PCリサイクル法対象品は収集不可",
       "note": "公式サイトへのアクセス不可のため詳細料金は要確認。標準料金で記載。"
     }

@@ -7,13 +7,13 @@
     "dataVersion": "2026-05",
     "rules": {
       "definition": "通常のごみ袋に入らない大きさのごみ",
-      "contact": "0835-25-2320（生活環境課）",
+      "contact": "0835-22-4742（クリーンセンター）",
       "hours": "平日 8:30〜17:15",
-      "websiteUrl": "https://www.city.hofu.yamaguchi.jp/life/1/11/",
-      "applicationMethod": "電話申込（事前予約制）",
-      "paymentMethod": "有料シール・処理手数料（市に要確認）",
+      "websiteUrl": "https://www.city.hofu.yamaguchi.jp/soshiki/16/atarashiigomi-sasshi.html",
+      "applicationMethod": "事前にクリーンセンターへ電話予約（0835-22-4742）。収集は申込みによる有料収集（粗大ごみ・埋立ごみ・一時多量ごみ）",
+      "paymentMethod": "重量制の手数料（令和8年4月1日改定後：100kgまで2,900円、100kgを超える10kgごとに290円）。シール制ではない",
       "collectionMethod": "戸別収集（要予約）・自己搬入可（クリーンセンターへ）",
-      "selfCarryIn": "防府市クリーンセンターへ持込可",
+      "selfCarryIn": "防府市クリーンセンター（大字新田364番地）へ持込可・家庭ごみは無料。事前に『一般廃棄物臨時搬入許可申請書』を受付棟に提出。受付：平日8:15〜16:30（毎月第一日曜の9〜11時は燃やせるごみ等を除く、土日祝は原則びん類のみ）",
       "nonCollectibleNote": "家電リサイクル4品目・パソコン・バイク・タイヤ・消火器は収集不可",
       "note": "要確認"
     }

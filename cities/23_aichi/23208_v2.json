@@ -7,10 +7,10 @@
     "dataVersion": "2026-05",
     "rules": {
       "definition": "家庭から出る大型のごみ（一般的に45Lの袋に入らないもの）",
-      "contact": "0568-81-5111（春日井市役所代表）",
+      "contact": "0568-84-3211（春日井市 環境部 清掃事業所）",
       "hours": "平日8:30〜17:15",
-      "websiteUrl": "https://www.city.kasugai.lg.jp/kurasi/gomi/sodaigomi/index.html",
-      "applicationMethod": "電話申込または市指定システムで申込",
+      "websiteUrl": "https://www.city.kasugai.lg.jp/kurashi/1032702/1032853/1033052.html",
+      "applicationMethod": "オンライン申請（あいち電子申請・届出システム・24時間）または清掃事業所へ電話。オンライン申請後は原則3営業日以内に清掃事業所（0568-84-3211）から電話があり、収集場所・収集日・料金（納付券の金額）を調整して受付完了（受付番号を案内）。品目・幅高さ奥行のサイズを事前に実測。変更・キャンセルは電話のみ",
       "paymentMethod": "粗大ごみ処理券（シール）制。コンビニ・スーパー等で購入",
       "collectionMethod": "戸別収集（要事前申込）",
       "selfCarryIn": "クリーンセンターへの自己搬入可（要確認）",

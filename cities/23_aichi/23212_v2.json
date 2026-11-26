@@ -7,15 +7,15 @@
     "dataVersion": "2026-05",
     "rules": {
       "definition": "家庭から出る大型ごみで、45Lのポリ袋に入らないもの",
-      "contact": "0566-76-1111（安城市役所代表）",
+      "contact": "0566-77-4411（粗大ごみ受付・電話予約）／0566-76-3053（環境部ごみ資源循環課 清掃事業所）",
       "hours": "平日8:30〜17:15",
-      "websiteUrl": "https://www.city.anjo.aichi.jp/kurashi/gomi/sodaigomi/index.html",
-      "applicationMethod": "電話または申込システムで事前申込",
-      "paymentMethod": "粗大ごみ処理券（シール）制。コンビニ・市役所等で購入",
+      "websiteUrl": "https://www.city.anjo.aichi.jp/kurasu/gomi/gomidashi/sodaigomi.html",
+      "applicationMethod": "インターネット（安城市粗大ごみ受付センター http://anjosodaigomi.com）または電話（0566-77-4411）で予約。FAXは耳の不自由な方向け（0566-77-1318）。申込期日：火曜収集は前週の金曜まで、金曜収集は水曜まで。予約数に限りあり・先着順。収集日は毎週火曜・金曜",
+      "paymentMethod": "粗大ごみ処理券（1個につき800円）。購入場所は市役所市民課・文化センター・アンフォーレ・各公民館・清掃事業所・一部の町内会等（コンビニ記載なし）。処理券は収集日の朝に貼付。持込は重量に応じ現金で支払い",
       "collectionMethod": "戸別収集（要事前申込）",
       "selfCarryIn": "リサイクルセンターへの自己搬入可（要確認）",
       "nonCollectibleNote": "家電リサイクル法対象品、PCリサイクル法対象品は収集不可",
-      "note": "公式サイトURL変更により詳細料金は要確認。標準料金で記載。"
+      "note": "戸別有料収集は1個につき800円（令和8年4月1日の持込手数料改定後も変更なし）。品目別料金ではなく1個一律。"
     }
   },
   "items": [

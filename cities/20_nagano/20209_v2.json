@@ -7,11 +7,11 @@
     "dataVersion": "2026-05",
     "rules": {
       "definition": "日常生活から排出される大型ごみ（通常のごみ袋に入らないもの）※料金等は公式サイトで要確認",
-      "contact": "0265-72-2111（伊那市環境担当課）",
+      "contact": "0265-78-4111（伊那市役所 市民生活部 生活環境課 衛生廃棄物係・内線2214/2215/2213）",
       "hours": "月曜日〜金曜日 午前8時30分〜午後5時15分（祝日・年末年始除く）",
-      "websiteUrl": "https://www.city.ina.nagano.jp/",
+      "websiteUrl": "https://www.inacity.jp/faq/gomi-shigenbutsu_faq/sodaigomi.html",
       "applicationMethod": "事前に電話申込後、粗大ごみ処理券を購入して品目に貼付。収集日当日に玄関先・指定場所へ出す",
-      "paymentMethod": "粗大ごみ処理券（スーパー・コンビニ等で購入）または窓口払い",
+      "paymentMethod": "持込：施設窓口で重量に応じて直接支払い。戸別収集等：粗大ごみの大きさに応じて粗大ごみ処理券（1枚200円）を貼付（詳細は生活環境課へ問合せ）",
       "collectionMethod": "戸別収集または清掃センター持込（市によって異なる）",
       "selfCarryIn": "可（各市清掃センター・環境センター）",
       "nonCollectibleNote": "家電4品目（エアコン・テレビ・冷蔵庫・洗濯機）・パソコン・バイク・タイヤ・消火器・ピアノは収集不可"
