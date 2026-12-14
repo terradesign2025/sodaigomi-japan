@@ -2,28 +2,28 @@
   "sponsored": null,
   "listings": [
     {
-      "name": "コレクションシバ",
+      "name": "リサイクルショップなじみや",
       "category": "リサイクルショップ",
-      "address": "厚木市中町3-4-4",
-      "phone": "046-221-3848",
-      "url": "https://www.collection-shiba.co.jp/",
-      "note": "質屋・貴金属買取専門"
+      "address": "伊勢原市石田667-6",
+      "phone": "0463-95-4919",
+      "url": "https://www.najimiya.com/",
+      "note": "愛甲石田駅南口徒歩2分"
     },
     {
-      "name": "リサイクルショップ厚木",
+      "name": "なじみや",
       "category": "不用品買取",
-      "address": "厚木市妻田北3-14-10",
-      "phone": "046-225-5101",
-      "url": null,
-      "note": "地域密着の店頭・出張買取"
+      "address": "伊勢原市石田667-6",
+      "phone": "0463-95-4919",
+      "url": "https://www.najimiya.com/",
+      "note": "家具家電の出張・店頭買取"
     },
     {
-      "name": "いさみやスチール家具店",
+      "name": "WEショップいせはら",
       "category": "不用品買取",
-      "address": "厚木市中依知202-7",
-      "phone": "046-245-3231",
+      "address": "伊勢原市石田670-7",
+      "phone": "0463-96-5752",
       "url": null,
-      "note": "オフィス用スチール家具中心の買取・販売"
+      "note": "地域密着リサイクルショップ"
     }
   ]
 }

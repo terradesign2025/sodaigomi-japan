@@ -80,14 +80,15 @@ def kana_order(item):
 # GitHub PagesはHTTPレスポンスヘッダーを設定できないため、CSPはmetaタグで配信する
 # （frame-ancestors等ヘッダー専用ディレクティブは_headersに残置＝Cloudflare移行時に有効化）
 CSP_META = ("default-src 'self'; "
-            "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; "
+            "script-src 'self' https://www.clarity.ms https://scripts.clarity.ms 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; "
             "style-src 'self' 'unsafe-inline'; "
             "img-src 'self' data: https:; "
             "font-src 'self' data:; "
             "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com "
             "https://www.googletagmanager.com https://stats.g.doubleclick.net "
             "https://mreversegeocoder.gsi.go.jp https://zipcloud.ibsnet.co.jp "
-            "https://api.web3forms.com https://script.google.com https://script.googleusercontent.com; "
+            "https://api.web3forms.com https://script.google.com https://script.googleusercontent.com "
+            "https://*.clarity.ms https://c.bing.com https://www.google.com https://*.g.doubleclick.net; "
             "base-uri 'self'; form-action 'self' https://api.web3forms.com; object-src 'none'")
 
 def head_common(title, desc, canonical_path, og_type='website'):
@@ -163,7 +164,14 @@ footer.site a:hover{color:var(--p)}
 .pr-item a:hover{color:var(--pd)}
 .pr-item span{color:var(--t1);font-weight:700;font-size:14px}
 .pr-meta{font-size:12px;color:var(--t3);margin-top:2px}
-</style>'''
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--r)}
+.tblwrap table{min-width:520px}
+.steps{padding-left:22px;font-size:14px}
+.steps li{margin:6px 0}
+.facts{padding-left:20px;font-size:14px}
+.facts li{margin:4px 0}
+</style>
+<script src="/analytics-events.js" defer></script>'''
 
 FOOTER_DISCLAIMER = '掲載している料金・申込方法は各自治体の公式情報をもとに作成していますが、改定等により実際と異なる場合があります。お申し込み前に必ず各自治体の公式情報をご確認ください。'
 
@@ -175,6 +183,7 @@ def site_footer():
 <a href="/area/">対応エリア一覧</a>
 <a href="/blog/">お役立ち記事</a>
 <a href="/sponsor.html">掲載パートナー募集</a>
+<a href="/about.html">運営者情報</a>
 <a href="/privacy.html">プライバシーポリシー</a>
 <a href="/disclaimer.html">免責事項</a>
 </nav>
@@ -212,7 +221,7 @@ def area_intro_html(c, others):
         parts.append(f"{esc(c['name'])}は{esc(c['pref'])}に属し、人口はおよそ{pop_txt}です。" + (f"{rank_label}として知られています。" if rank_label else ''))
     if others:
         neighbor_names = '・'.join(esc(x['name']) for x in others[:3])
-        parts.append(f'近隣には{neighbor_names}などがあり、あわせてお住まいの地域の粗大ごみ料金を調べることもできます。')
+        parts.append(f"同じ{esc(c['pref'])}内では{neighbor_names}などの粗大ごみ料金も掲載しています。")
     if not parts:
         return ''
     return f'<p class="lead">{"".join(parts)}</p>'
@@ -333,7 +342,8 @@ def city_page(c, pref_cities):
     title = f'{name}の粗大ごみ処分料金一覧・出し方・申込み方法｜{SITE_NAME}'
     range_txt = f'{fmin:,}円〜{fmax:,}円' if fmin is not None else ''
     desc = f'{pref}{name}の粗大ごみ処分料金を品目別に掲載（全{n_items}品目{"・" + range_txt if range_txt else ""}）。申込み先・処理券の購入方法・持ち込み可否・出し方のルールをまとめています。'
-    path = f'/city/{cid}.html'
+    # 同じ市の重複ページは、品目数の多い正規ページへ canonical を向ける
+    path = f"/city/{c.get('canonical_id') or cid}.html"
 
     faq = build_faq(c, fmin, fmax)
 
@@ -432,7 +442,7 @@ def city_page(c, pref_cities):
         faq_html = f'<h2>よくある質問（{esc(name)}の粗大ごみ）</h2>{blocks}'
 
     # 同一都道府県の内部リンク
-    others = [x for x in pref_cities if x['id'] != cid][:12]
+    others = [x for x in pref_cities if x['id'] != cid and x['name'] != name][:12]
     rel_html = ''
     if others:
         links = ''.join(f'<a href="/city/{x["id"]}.html">{esc(x["name"])}</a>' for x in others)
@@ -444,7 +454,8 @@ def city_page(c, pref_cities):
     lead_app_short = (lead_app[:40] + '…') if len(lead_app) > 40 else lead_app
     blog_link = blog_link_html(cid, name)
     pr_html = pr_section_html(cid, name)
-    others_for_intro = [x for x in pref_cities if x['id'] != cid][:3]
+    others_for_intro = sorted((x for x in pref_cities if x['id'] != cid and x['name'] != name),
+                              key=lambda x: (abs(int(x['id']) - int(cid)), x['id']))[:3]
     intro_html = area_intro_html(c, others_for_intro)
 
     return f'''<!DOCTYPE html>
@@ -478,11 +489,146 @@ def city_page(c, pref_cities):
 </body>
 </html>'''
 
+AREA_COMPARE = [('ソファ', 'ソファ類'), ('ベッド', 'ベッド類'), ('自転車', '自転車'), ('布団', '布団類')]
+NET_WORDS = ('インターネット', 'ネット', 'Web', 'WEB', 'ウェブ', 'LINE', 'オンライン', '電子申請')
+
+def kw_range(items, kw):
+    fees = [int(it['fee']) for it in items
+            if kw in it.get('n', '') and '乾燥機' not in it.get('n', '')
+            and isinstance(it.get('fee'), (int, float)) and it['fee'] > 0]
+    return (min(fees), max(fees)) if fees else None
+
+def yen_range(lo, hi):
+    return f'{lo:,}円' if lo == hi else f'{lo:,}〜{hi:,}円'
+
+def has_net(r):
+    if r.get('webApplicationUrl'):
+        return True
+    txt = f"{r.get('applicationMethod', '')} {r.get('internetHours', '')}"
+    return any(w in txt for w in NET_WORDS)
+
+def carry_text(r):
+    t = (r.get('selfCarryIn') or '').strip()
+    if not t or t == '要確認':
+        return ''
+    t = re.split(r'[。\n]', t)[0]
+    return t if len(t) <= 34 else t[:33] + '…'
+
+def ver_label(ver):
+    m = re.fullmatch(r'(\d{4})-(\d{2})', ver or '')
+    return f'{m.group(1)}年{int(m.group(2))}月' if m else ''
+
 def area_page(pref_code, pref_name, pref_cities):
     n = len(pref_cities)
     title = f'{pref_name}の粗大ごみ処分料金一覧（{n}市区対応）｜{SITE_NAME}'
-    desc = f'{pref_name}の粗大ごみ処分料金・申込み方法・出し方を市区町村別に無料で調べられます。対応{n}市区。品目別の手数料一覧と申込み先をまとめています。'
     path = f'/area/{pref_code}.html'
+
+    # ---- 集計（すべて掲載データから算出） ----
+    rows = []
+    for c in pref_cities:
+        fmin, fmax = fee_range(c['items'])
+        rows.append({
+            'c': c, 'fmin': fmin, 'fmax': fmax,
+            'net': has_net(c['rules']), 'carry': carry_text(c['rules']),
+            'kw': {kw: kw_range(c['items'], kw) for kw, _ in AREA_COMPARE},
+        })
+    total_items = sum(len(c['items']) for c in pref_cities)
+    mins = [r['fmin'] for r in rows if r['fmin'] is not None]
+    maxs = [r['fmax'] for r in rows if r['fmax'] is not None]
+    pmin, pmax = (min(mins), max(maxs)) if mins else (None, None)
+    n_net = sum(1 for r in rows if r['net'])
+    n_carry = sum(1 for r in rows if r['carry'])
+    vers = sorted({c['dataVersion'] for c in pref_cities if ver_label(c['dataVersion'])})
+    if not vers:
+        ver_txt = ''
+    elif len(vers) == 1:
+        ver_txt = f'{ver_label(vers[0])}時点'
+    else:
+        ver_txt = f'{ver_label(vers[0])}〜{ver_label(vers[-1])}時点'
+
+    range_txt = f'{pmin:,}円〜{pmax:,}円' if pmin is not None else ''
+    desc = (f'{pref_name}の粗大ごみ処分料金を{n}市区・計{total_items:,}品目掲載。'
+            + (f'手数料は品目により{range_txt}。' if range_txt else '')
+            + 'ソファ・ベッド・自転車・布団の市区別料金、ネット受付や持ち込みの案内を一覧で比べられます。')
+
+    # ---- 県内の傾向（品目別） ----
+    kw_stats = []
+    for kw, label in AREA_COMPARE:
+        rs = [r['kw'][kw] for r in rows if r['kw'][kw]]
+        if not rs:
+            continue
+        kw_stats.append((kw, label, min(v[0] for v in rs), max(v[1] for v in rs), len(rs)))
+    facts_html = ''
+    if kw_stats:
+        facts = ''.join(
+            f'<li><strong>{esc(label)}</strong>：{yen_range(lo, hi)}（{k}市区に掲載。サイズや種類により区分が分かれます）</li>'
+            for _, label, lo, hi, k in kw_stats
+        )
+        facts_html = (f'<h2>{esc(pref_name)}のよく出る品目の料金の幅</h2>\n'
+                      f'<ul class="facts">{facts}</ul>\n'
+                      '<p class="note">同じ品目でも、市区やサイズの区分によって手数料は変わります。下の表で市区ごとの金額を確認できます。</p>')
+
+    # ---- 表1: 市区別の基本比較 ----
+    t1 = ''.join(
+        f'<tr><td><a href="/city/{r["c"]["id"]}.html">{esc(r["c"]["name"])}</a></td>'
+        f'<td>{len(r["c"]["items"])}品目</td>'
+        f'<td class="fee">{yen_range(r["fmin"], r["fmax"]) if r["fmin"] is not None else "—"}</td>'
+        f'<td>{"あり" if r["net"] else "—"}</td>'
+        f'<td>{esc(r["carry"]) if r["carry"] else "—"}</td></tr>\n'
+        for r in rows
+    )
+    table1 = (f'<h2>{esc(pref_name)}の市区別 粗大ごみ手数料・申込みの比較</h2>\n'
+              '<div class="tblwrap"><table>\n'
+              '<tr><th>市区</th><th>掲載品目</th><th>手数料の幅</th><th>ネット受付の記載</th><th>持ち込みの案内</th></tr>\n'
+              f'{t1}</table></div>\n'
+              '<p class="note">「—」は、当サイトの掲載データに記載がないことを示します（受付がないという意味ではありません）。最新の受付方法は各市区の公式情報でご確認ください。</p>')
+
+    # ---- 表2: 品目別の市区比較 ----
+    used = [(kw, label) for kw, label, *_ in kw_stats]
+    table2 = ''
+    if used:
+        head = ''.join(f'<th>{esc(label)}</th>' for _, label in used)
+        body = ''.join(
+            f'<tr><td><a href="/city/{r["c"]["id"]}.html">{esc(r["c"]["name"])}</a></td>'
+            + ''.join(f'<td class="fee">{yen_range(*r["kw"][kw]) if r["kw"][kw] else "—"}</td>' for kw, _ in used)
+            + '</tr>\n'
+            for r in rows if any(r['kw'][kw] for kw, _ in used)
+        )
+        labels = '・'.join(label for _, label in used)
+        table2 = (f'<h2>{esc(pref_name)}の品目別 料金比較（{esc(labels)}）</h2>\n'
+                  '<div class="tblwrap"><table>\n'
+                  f'<tr><th>市区</th>{head}</tr>\n'
+                  f'{body}</table></div>\n'
+                  '<p class="note">各市区の掲載品目のうち、品目名に該当する語を含むものの最小〜最大の手数料です。全品目の料金は市区名から確認できます。</p>')
+
+    # ---- ガイド記事 ----
+    guides = [(c, BLOG_GUIDE_MAP[c['id']]) for c in pref_cities if c['id'] in BLOG_GUIDE_MAP]
+    guides_html = ''
+    if guides:
+        gl = ''.join(f'<a href="/blog/{slug}-sodaigomi-guide.html">{esc(c["name"])}の粗大ごみガイド</a>' for c, slug in guides)
+        guides_html = f'<h2>{esc(pref_name)}の市区別ガイド記事</h2>\n<div class="links">{gl}</div>'
+
+    # ---- FAQ（掲載データから作成） ----
+    qa = []
+    if pmin is not None:
+        qa.append((f'{pref_name}の粗大ごみの処分料金はいくらですか？',
+                   f'当サイトに掲載している{pref_name}の{n}市区では、品目により{range_txt}です。手数料は市区ごとに決められているため、お住まいの市区のページでご確認ください。'))
+    sofa = next((x for x in kw_stats if x[0] == 'ソファ'), None)
+    if sofa:
+        ex = [r for r in sorted(rows, key=lambda r: -len(r['c']['items'])) if r['kw']['ソファ']][:2]
+        ex_txt = '、'.join(f"{r['c']['name']}は{yen_range(*r['kw']['ソファ'])}" for r in ex)
+        qa.append((f'{pref_name}でソファを粗大ごみに出すといくらかかりますか？',
+                   f'掲載している{sofa[4]}市区では{yen_range(sofa[2], sofa[3])}です。例えば{ex_txt}です。サイズ（1人用・2人用以上など）で区分が分かれる市区があります。'))
+    if n_carry:
+        qa.append((f'{pref_name}で粗大ごみを処理施設へ持ち込める市区はありますか？',
+                   f'掲載データでは{n}市区のうち{n_carry}市区に持ち込みの案内があります。予約の要否や受付日時は市区ごとに異なるため、上の比較表と各市区の公式情報でご確認ください。'))
+    if n_net:
+        qa.append((f'{pref_name}で粗大ごみをインターネットで申し込める市区はありますか？',
+                   f'掲載データでは{n}市区のうち{n_net}市区にネット受付の記載があります。記載のない市区も、受付を始めている場合があるため公式情報をご確認ください。'))
+    faq_html = ''
+    if qa:
+        faq_html = f'<h2>{esc(pref_name)}の粗大ごみ よくある質問</h2>\n' + ''.join(
+            f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in qa)
 
     breadcrumb = {
         "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -495,16 +641,28 @@ def area_page(pref_code, pref_name, pref_cities):
     itemlist = {
         "@context": "https://schema.org", "@type": "CollectionPage",
         "name": title, "description": desc, "url": BASE_URL + path, "inLanguage": "ja",
-        "publisher": {"@type": "Organization", "name": "株式会社テラデザイン"},
+        "publisher": {"@type": "Organization", "name": "株式会社テラデザイン", "url": BASE_URL + "/about.html"},
     }
+    lds = [breadcrumb, itemlist]
+    if qa:
+        lds.append({
+            "@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa],
+        })
     ld_blocks = ''.join(
         f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
-        for ld in [breadcrumb, itemlist]
+        for ld in lds
     )
     links = ''.join(
         f'<a href="/city/{c["id"]}.html">{esc(c["name"])}<span class="cnt">{len(c["items"])}品目掲載</span></a>'
         for c in pref_cities
     )
+    lead = (f'{esc(pref_name)}の粗大ごみ処分手数料を、{n}市区・計{total_items:,}品目掲載しています。'
+            + (f'手数料は品目により{range_txt}です。' if range_txt else '')
+            + (f'ネット受付の記載がある市区は{n_net}市区です。' if n_net else '')
+            + (f'処理施設への持ち込みの案内がある市区は{n_carry}市区です。' if n_carry else '')
+            + (f'（{ver_txt}の掲載データ）' if ver_txt else ''))
     return f'''<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -516,11 +674,25 @@ def area_page(pref_code, pref_name, pref_cities):
 <div class="wrap">
 <nav class="crumb"><a href="/">トップ</a> › <a href="/area/">対応エリア一覧</a> › {esc(pref_name)}</nav>
 <h1>{esc(pref_name)}の粗大ごみ処分料金・出し方（{n}市区対応）</h1>
-<p class="lead">{esc(pref_name)}で粗大ごみの処分料金・申込み方法を調べられる市区の一覧です。市区名を選ぶと、品目別の手数料一覧と申込み先を確認できます。</p>
+<p class="lead">{lead}</p>
 <a class="cta" href="/">🔍 アプリで品目を検索する（無料）</a>
 <h2>{esc(pref_name)}の対応市区一覧</h2>
 <div class="pref-grid">{links}</div>
 <p class="note">未対応の市区町村は順次追加しています。</p>
+{facts_html}
+{table1}
+{table2}
+<h2>粗大ごみを出すまでの基本の流れ</h2>
+<ol class="steps">
+<li>お住まいの市区の受付窓口（電話・ネットなど）へ申し込み、品目ごとの手数料と収集日を確認します。</li>
+<li>手数料分の処理券（シール）を、取扱店などで購入します。</li>
+<li>処理券に受付番号や氏名など指定の内容を記入し、品目の見える位置に貼ります。</li>
+<li>収集日の指定時刻までに、指定された場所へ出します。</li>
+</ol>
+<p class="note">申込み方法・支払い方法・出す時刻は市区ごとに異なります。各市区のページに個別の内容をまとめています。</p>
+{guides_html}
+{faq_html}
+<p class="note">{FOOTER_DISCLAIMER}</p>
 {site_footer()}
 </div>
 </body>
@@ -608,13 +780,96 @@ def gen_sitemap(cities, pref_codes):
     lines.append('</urlset>')
     return '\n'.join(lines) + '\n'
 
+# 2026-12-14 のID整理で使わなくなった市区ページURL → 正しいページ
+# （データのIDを data/cities_*.json のマスターに合わせた。旧URLは転送ページとして残す）
+RETIRED_REDIRECTS = {
+    '11208': '11207',  # 所沢市（重複）
+    '11225': '11221',  # 越谷市（重複）
+    '12209': '12204',  # 船橋市（重複）
+    '12213': '12207',  # 松戸市（重複）
+    '12216': '12217',  # 市原市
+    '12221': '12226',  # 浦安市（重複）
+    '12223': '12228',  # 四街道市（重複）
+    '14215': '14213',  # 海老名市
+    '14216': '14214',  # 座間市
+}
+
+def redirect_stub(new_id, name):
+    url = f'{BASE_URL}/city/{new_id}.html'
+    return f'''<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>{esc(name)}の粗大ごみ処分料金のページは移動しました｜{SITE_NAME}</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="{url}">
+<meta http-equiv="refresh" content="0;url=/city/{new_id}.html">
+</head>
+<body>
+<p>このページは移動しました。<a href="/city/{new_id}.html">{esc(name)}の粗大ごみ処分料金のページ</a>をご覧ください。</p>
+</body>
+</html>
+'''
+
+def mark_duplicates(cities):
+    """同じ都道府県・同じ市名のページが複数ある場合、品目数の多い方を正規とし、
+    それ以外に canonical_id を付ける（ページ自体は残す）。"""
+    groups = {}
+    for c in cities:
+        groups.setdefault((c['pref'], c['name']), []).append(c)
+    dups = {}
+    for g in groups.values():
+        if len(g) < 2:
+            continue
+        main_c = max(g, key=lambda x: (len(x['items']), x['id']))
+        for c in g:
+            if c is not main_c:
+                c['canonical_id'] = main_c['id']
+                dups[c['id']] = main_c['id']
+    return dups
+
+def patch_sitemap(dups, pref_codes, today):
+    """既存の sitemap.xml を差分更新する（ブログの lastmod は触らない）。
+    - 重複ページ（canonical を正規側へ向けたもの）を外す
+    - area ページの lastmod を今日にする
+    - about.html を追加する"""
+    sm = os.path.join(ROOT, 'sitemap.xml')
+    with open(sm, encoding='utf-8-sig') as f:
+        xml = f.read()
+    for cid in dups:
+        xml = re.sub(r'  <url>\s*<loc>' + re.escape(f'{BASE_URL}/city/{cid}.html') + r'</loc>.*?</url>\n', '', xml, flags=re.S)
+
+    def set_lastmod(xml, loc):
+        pat = re.compile(r'(<loc>' + re.escape(loc) + r'</loc>\n)(\s*<lastmod>[^<]*</lastmod>\n)?')
+        return pat.sub(lambda m: m.group(1) + f'    <lastmod>{today}</lastmod>\n', xml, count=1)
+
+    for code in sorted(pref_codes):
+        xml = set_lastmod(xml, f'{BASE_URL}/area/{code}.html')
+    xml = set_lastmod(xml, f'{BASE_URL}/area/')
+    if f'{BASE_URL}/about.html</loc>' not in xml and os.path.exists(os.path.join(ROOT, 'about.html')):
+        entry = (f'  <url>\n    <loc>{BASE_URL}/about.html</loc>\n    <lastmod>{today}</lastmod>\n'
+                 f'    <changefreq>monthly</changefreq>\n    <priority>0.5</priority>\n  </url>\n')
+        xml = xml.replace('</urlset>', entry + '</urlset>')
+    with open(sm, 'w', encoding='utf-8', newline='\n') as f:   # BOMなしで保存
+        f.write(xml)
+    return len(re.findall(r'<url>', xml))
+
 def main():
+    import sys
+    from datetime import date
+    full_sitemap = '--sitemap-full' in sys.argv
     print('Loading city data...')
     cities = load_cities()
     print(f'  {len(cities)} cities loaded')
+    dups = mark_duplicates(cities)
+    if dups:
+        print(f'  duplicates -> canonical: {dups}')
 
     by_pref = {}
     for c in cities:
+        if c.get('canonical_id'):
+            continue   # 重複側は一覧・関連リンクに出さない
         by_pref.setdefault(c['pref_code'], []).append(c)
     for v in by_pref.values():
         v.sort(key=lambda x: x['id'])
@@ -630,6 +885,19 @@ def main():
         n_city += 1
     print(f'  city/  : {n_city} pages')
 
+    # 使わなくなったURLは転送ページにする（データが残っているIDには書かない）
+    by_id = {c['id']: c for c in cities}
+    n_stub = 0
+    for old_id, new_id in RETIRED_REDIRECTS.items():
+        if old_id in by_id or new_id not in by_id:
+            print(f'  [skip redirect] {old_id} -> {new_id}')
+            continue
+        with open(os.path.join(ROOT, 'city', f'{old_id}.html'), 'w', encoding='utf-8') as f:
+            f.write(redirect_stub(new_id, by_id[new_id]['name']))
+        dups[old_id] = new_id   # sitemap からも外す
+        n_stub += 1
+    print(f'  city/  : {n_stub} redirect stubs')
+
     for code, pcs in sorted(by_pref.items()):
         with open(os.path.join(ROOT, 'area', f'{code}.html'), 'w', encoding='utf-8') as f:
             f.write(area_page(code, PREF_NAMES[code], pcs))
@@ -639,9 +907,13 @@ def main():
         f.write(area_index(by_pref))
     print('  area/index.html generated')
 
-    with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
-        f.write(gen_sitemap(cities, by_pref.keys()))
-    print(f'  sitemap.xml regenerated ({7 + len(by_pref) + n_city} URLs)')
+    if full_sitemap:
+        with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
+            f.write(gen_sitemap([c for c in cities if not c.get('canonical_id')], by_pref.keys()))
+        print('  sitemap.xml regenerated (full). ブログの lastmod は _internal/update_sitemap.py で入れ直してください')
+    else:
+        n_url = patch_sitemap(dups, by_pref.keys(), date.today().isoformat())
+        print(f'  sitemap.xml patched ({n_url} URLs)')
 
 if __name__ == '__main__':
     main()
