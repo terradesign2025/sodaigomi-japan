@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://sodaigomi-navi.com/blog/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -46,7 +46,31 @@
   </url>
   <url>
     <loc>https://sodaigomi-navi.com/blog/battery-disposal-guide.html</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/battery-fire-first-response-guide.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/battery-insulation-tape-guide.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/battery-law-2026-april-recycling-guide.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/battery-recall-check-guide.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -321,6 +345,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sodaigomi-navi.com/blog/jbrc-member-nonmember-recycle-box-guide.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sodaigomi-navi.com/blog/kaden-recycle-transport-guide.html</loc>
     <lastmod>2026-10-03</lastmod>
     <changefreq>monthly</changefreq>
@@ -405,6 +435,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sodaigomi-navi.com/blog/lithium-battery-accident-statistics-guide.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/lithium-battery-fire-mechanism-guide.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sodaigomi-navi.com/blog/mattress-sodaigomi-price-guide.html</loc>
     <lastmod>2026-10-03</lastmod>
     <changefreq>monthly</changefreq>
@@ -431,6 +473,54 @@
   <url>
     <loc>https://sodaigomi-navi.com/blog/mirror-disposal-guide.html</loc>
     <lastmod>2026-09-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/mobile-battery-airplane-train-rules-guide.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/mobile-battery-charging-safety-guide.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/mobile-battery-cheap-unbranded-check-guide.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/mobile-battery-danger-signs-checklist.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/mobile-battery-impact-pocket-bag-guide.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/mobile-battery-long-term-storage-guide.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/mobile-battery-pse-mark-check-guide.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/mobile-battery-summer-car-heat-guide.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -765,6 +855,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sodaigomi-navi.com/blog/swollen-battery-ng-actions-guide.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/swollen-unknown-maker-battery-where-to-dispose-guide.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sodaigomi-navi.com/blog/taito-sodaigomi-guide.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -773,6 +875,12 @@
   <url>
     <loc>https://sodaigomi-navi.com/blog/tansu-disposal-guide.html</loc>
     <lastmod>2026-09-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/three-c-battery-safety-guide.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
