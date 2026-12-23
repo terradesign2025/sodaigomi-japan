@@ -2218,11 +2218,25 @@ async function loadMasterItems() {
   } catch (e) { return []; }
 }
 
+// GA4 計測（2026-12-23）: 検索語・市区選択・品目選択を送る。analytics-events.js の sodaiTrack を使う（無ければ何もしない）
+var _trackTimers = {};
+function trackEv(name, params) { try { if (window.sodaiTrack) window.sodaiTrack(name, params || {}); } catch (e) {} }
+function trackSearchDebounced(kind, q, resultCount) {
+  q = (q || '').trim();
+  if (q.length < 2 || /^[\d\-ー－\s]+$/.test(q)) return; // 1文字・郵便番号/数字だけは送らない
+  clearTimeout(_trackTimers[kind]);
+  _trackTimers[kind] = setTimeout(function () {
+    trackEv('search', { search_term: q.slice(0, 40), search_kind: kind, result_count: resultCount });
+    if (resultCount === 0) trackEv('search_no_result', { search_term: q.slice(0, 40), search_kind: kind });
+  }, 1200);
+}
+
 async function searchMasterItem(q) {
   const items = await loadMasterItems();
   const el = document.getElementById('ifResults');
   if (!q.trim()) { el.innerHTML = ''; return; }
   const r = searchItems(q, items);
+  trackSearchDebounced('item', q, r.results.length);
   if (!r.results.length) {
     el.innerHTML = `<div class="if-empty">「${esc(q)}」は見つかりません<br><span style="font-size:11px">別の言い方で試すか、下から地域を選んでください</span></div>`;
     return;
@@ -2238,6 +2252,7 @@ async function searchMasterItem(q) {
 }
 
 function selectMasterItem(name) {
+  trackEv('item_select', { item_name: String(name).slice(0, 40) });
   pendingItem = name;
   document.getElementById('ifInput').value = name;
   document.getElementById('ifResults').innerHTML = '';
@@ -2390,6 +2405,7 @@ function searchCity(q) {
   const merged=[...CITIES,...Object.entries(EMBEDDED).map(([id,d])=>({id,pref:id.substring(0,2),prefName:d.city.prefecture,name:d.city.name,dataReady:true}))]
     .filter((c,i,a)=>a.findIndex(x=>x.id===c.id)===i);
   const hits = merged.filter(c => matchCityQuery(c, q));
+  trackSearchDebounced('city', q, hits.length);
   const sReady=T('sReady'), sSoon=T('sSoon');
   if(!hits.length){el.innerHTML=`<div class="pref-list"><div class="li-row" style="color:var(--t3);cursor:default">「${esc(q)}」は見つかりません</div></div>`;return;}
   el.innerHTML=`<div class="pref-list">${hits.slice(0,10).map(c=>{
@@ -2459,6 +2475,7 @@ async function loadCityData(cityId) {
 let _loadingCityId = null;
 async function loadCity(id, name, prefCode) {
   if (_loadingCityId === id) return;
+  trackEv('city_select', { city_id: id, city_name: name, has_pending_item: pendingItem ? 'yes' : 'no' });
   const cityMeta = CITIES.find(c => c.id === id);
   if (cityMeta && !isCityReady(cityMeta)) {
     const prefName = cityMeta.prefName || PREFS.find(p => p.c === (prefCode||id.substring(0,2)))?.n || '';

@@ -3,6 +3,9 @@
  *   shop_click        … 紹介ページの店舗サイトへのクリック（スポンサー営業の実績数値になる）
  *   sponsor_cta_click … スポンサー募集ページへの誘導クリック
  *   generate_lead     … スポンサー申込フォームの送信完了（sponsor.html 側から送信）
+ * 2026-12-23 追加（app.js から送信）:
+ *   search / search_no_result … 品目・市区の検索語（search_term, search_kind=item|city）
+ *   item_select / city_select … 検索結果の選択。city_select は has_pending_item で「品目→市区」の流れかを区別
  * Microsoft Clarity は CLARITY_ID を設定すると有効になる（空のままなら何もしない）。
  */
 (function () {

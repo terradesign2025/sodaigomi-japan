@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://sodaigomi-navi.com/blog/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -226,7 +226,7 @@
   </url>
   <url>
     <loc>https://sodaigomi-navi.com/blog/fee-revision-2027-schedule-guide.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -257,6 +257,12 @@
   <url>
     <loc>https://sodaigomi-navi.com/blog/game-console-drone-battery-disposal-guide.html</loc>
     <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/gomiyashiki-katazuke-guide.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -381,6 +387,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sodaigomi-navi.com/blog/kerosene-tank-disposal-guide.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sodaigomi-navi.com/blog/kita-sodaigomi-guide.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -425,6 +437,12 @@
   <url>
     <loc>https://sodaigomi-navi.com/blog/laptop-battery-disposal-guide.html</loc>
     <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/large-tv-carry-out-screen-protection-packing-guide.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -574,13 +592,19 @@
   </url>
   <url>
     <loc>https://sodaigomi-navi.com/blog/nenmatsu-nenshi-sodaigomi-jirei-guide.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/nenmatsu-sodaigomi-deadline-list-2026-guide.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sodaigomi-navi.com/blog/nennai-sodaigomi-saishu-uketsuke-check-guide.html</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -597,6 +621,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sodaigomi-navi.com/blog/oil-heater-disposal-guide.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sodaigomi-navi.com/blog/okayama-sodaigomi-guide.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -604,7 +634,7 @@
   </url>
   <url>
     <loc>https://sodaigomi-navi.com/blog/oosouji-sodaigomi-deadline-guide.html</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -645,6 +675,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sodaigomi-navi.com/blog/personal-data-check-before-disposal.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sodaigomi-navi.com/blog/power-tool-battery-disposal-guide.html</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -653,6 +689,12 @@
   <url>
     <loc>https://sodaigomi-navi.com/blog/refrigerator-disposal-guide.html</loc>
     <lastmod>2026-09-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/rental-truck-self-carry-guide.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -747,6 +789,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sodaigomi-navi.com/blog/shoji-fusuma-disposal-guide.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sodaigomi-navi.com/blog/sideboard-disposal-guide.html</loc>
     <lastmod>2026-09-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -771,6 +819,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sodaigomi-navi.com/blog/sodaigomi-collection-day-flow-guide.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sodaigomi-navi.com/blog/sodaigomi-complete-guide.html</loc>
     <lastmod>2026-09-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -783,8 +837,56 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sodaigomi-navi.com/blog/sodaigomi-mansion-rules-guide.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/sodaigomi-missed-collection-day-guide.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/sodaigomi-mochisari-theft-guide.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sodaigomi-navi.com/blog/sodaigomi-non-collectible-items.html</loc>
     <lastmod>2026-10-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/sodaigomi-not-collected-reasons.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/sodaigomi-online-application-guide.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/sodaigomi-phone-not-connecting-guide.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/sodaigomi-rainy-day-guide.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/sodaigomi-reschedule-cancel-guide.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -807,8 +909,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sodaigomi-navi.com/blog/sodaigomi-where-to-put-out-guide.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sodaigomi-navi.com/blog/sodaigomi-year-end-schedule-guide.html</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -879,6 +987,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sodaigomi-navi.com/blog/tatami-disposal-guide.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sodaigomi-navi.com/blog/three-c-battery-safety-guide.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -929,6 +1043,12 @@
   <url>
     <loc>https://sodaigomi-navi.com/blog/wood-carpet-disposal-guide.html</loc>
     <lastmod>2026-09-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sodaigomi-navi.com/blog/year-end-sodaigomi-missed-deadline-options-guide.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
